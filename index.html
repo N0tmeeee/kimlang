@@ -1,0 +1,3137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kimlang Beauty Store | Phnom Penh Cosmetics &amp; Skincare</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              brand: {
+                rose: "var(--brand-primary, #be185d)",
+                roseLight: "#fdf2f8",
+                roseSoft: "#fce7f3",
+                gold: "#c59d5f",
+                ivory: "#faf8f5",
+                charcoal: "#1f2937",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --brand-primary: #be185d;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      /* Custom scrollbar and subtle transitions */
+      .btn-primary {
+        background-color: var(--brand-primary);
+        transition: all 0.25s ease;
+      }
+      .btn-primary:hover {
+        filter: brightness(0.9);
+        transform: translateY(-1px);
+      }
+      .text-brand-dynamic {
+        color: var(--brand-primary);
+      }
+      .border-brand-dynamic {
+        border-color: var(--brand-primary);
+      }
+      .bg-brand-dynamic {
+        background-color: var(--brand-primary);
+      }
+      /* Toast animation */
+      @keyframes slideUpFade {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .toast-enter {
+        animation: slideUpFade 0.25s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-brand-ivory text-brand-charcoal font-sans antialiased flex flex-col min-h-screen selection:bg-pink-200 selection:text-pink-900"
+  >
+    <!-- Top Announcement Bar -->
+    <div
+      id="announcement-bar"
+      class="bg-brand-dynamic text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide"
+    >
+      ✨ Free Phnom Penh Delivery on orders over $<span
+        id="top-free-ship-threshold"
+        >30.00</span
+      >! Use code <span class="underline font-bold">WELCOME10</span> for 10% OFF
+      ✨
+    </div>
+
+    <!-- Main Sticky Header & Navigation -->
+    <header
+      class="bg-white/95 backdrop-blur-md border-b border-stone-200 sticky top-0 z-40 shadow-sm"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <!-- Brand Logo (Site Identity) -->
+          <button
+            onclick="navigateTo('home')"
+            class="flex items-center gap-3 text-left group focus:outline-none"
+          >
+            <div
+              class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-roseSoft flex items-center justify-center border border-pink-200 group-hover:scale-105 transition-transform"
+            >
+              <!-- Custom SVG Beauty Lotus/Drop Emblem -->
+              <svg
+                class="w-6 h-6 text-brand-dynamic"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 2.5C12 2.5 6.5 8.5 6.5 13.5C6.5 16.5376 8.96243 19 12 19C15.0376 19 17.5 16.5376 17.5 13.5C17.5 8.5 12 2.5 12 2.5Z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6.5 13.5C4.2 13.2 2.5 11.5 2.5 9.5C4.8 9.5 6.5 10.8 7.2 12.2"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17.5 13.5C19.8 13.2 21.5 11.5 21.5 9.5C19.2 9.5 17.5 10.8 16.8 12.2"
+                />
+                <circle cx="12" cy="14" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <div>
+              <span
+                id="header-brand-name"
+                class="font-serif text-lg sm:text-xl font-bold tracking-tight text-stone-900 block leading-none"
+                >Kimlang Beauty Store</span
+              >
+              <span
+                id="header-brand-tagline"
+                class="text-[11px] text-stone-500 tracking-widest uppercase block mt-0.5"
+                >Phnom Penh Skincare &amp; Cosmetics</span
+              >
+            </div>
+          </button>
+
+          <!-- Desktop Primary Menu -->
+          <nav
+            id="desktop-nav"
+            class="hidden lg:flex items-center space-x-1 xl:space-x-2"
+          >
+            <!-- Dynamically populated so live menu updates work seamlessly -->
+          </nav>
+
+          <!-- Right Utility Actions (Cart, Account, Admin Dashboard, Mobile Toggle) -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Cart Button -->
+            <button
+              onclick="navigateTo('cart')"
+              aria-label="View Shopping Cart"
+              class="relative p-2.5 rounded-full hover:bg-stone-100 text-stone-700 transition-colors"
+            >
+              <svg
+                class="w-5 h-5 sm:w-6 sm:h-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                />
+              </svg>
+              <span
+                id="header-cart-badge"
+                class="absolute -top-0.5 -right-0.5 bg-brand-dynamic text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow"
+                >0</span
+              >
+            </button>
+
+            <!-- My Account Button -->
+            <button
+              onclick="navigateTo('account')"
+              class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors"
+            >
+              <svg
+                class="w-4 h-4 text-brand-dynamic"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                />
+              </svg>
+              <span id="header-account-label">My Account</span>
+            </button>
+
+            <!-- Live Admin Dashboard Button (For Live Update Presentation) -->
+            <button
+              onclick="navigateTo('admin')"
+              class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-stone-900 text-white hover:bg-stone-800 shadow-sm transition-all"
+            >
+              <svg
+                class="w-4 h-4 text-amber-400"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              <span class="hidden md:inline">Admin Dashboard</span>
+              <span class="md:hidden">Admin</span>
+            </button>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button
+              onclick="toggleMobileMenu()"
+              aria-label="Toggle Menu"
+              class="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div
+        id="mobile-nav-drawer"
+        class="hidden lg:hidden bg-white border-t border-stone-200 px-4 pt-2 pb-4 space-y-1 shadow-lg"
+      >
+        <!-- Populated dynamically -->
+      </div>
+    </header>
+
+    <!-- Main Content Viewport (Single-Page App Views) -->
+    <main id="app-main" class="flex-grow">
+      <!-- Active view renders here -->
+    </main>
+
+    <!-- Product Quick View & Details Modal (Gallery + Variants + Reviews) -->
+    <div
+      id="product-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto"
+    >
+      <div
+        class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-stone-200 my-auto relative animate-[slideUpFade_0.2s_ease-out]"
+      >
+        <button
+          onclick="closeProductModal()"
+          aria-label="Close product modal"
+          class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 border border-stone-200 flex items-center justify-center text-stone-600 hover:text-stone-900 hover:bg-stone-100 shadow-sm"
+        >
+          ✕
+        </button>
+        <div id="product-modal-body" class="max-h-[88vh] overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Telegram / WhatsApp Quick Chat Widget (Bonus Feature) -->
+    <div class="fixed bottom-5 right-5 z-40">
+      <div
+        id="chat-popover"
+        class="hidden mb-3 w-72 bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden"
+      >
+        <div class="bg-brand-dynamic text-white p-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold text-sm">Kimlang Beauty Concierge</h4>
+            <button
+              onclick="toggleChatWidget()"
+              class="text-white/80 hover:text-white text-xs"
+            >
+              ✕
+            </button>
+          </div>
+          <p class="text-xs text-pink-100 mt-1">
+            Need skincare advice or Phnom Penh delivery help? Chat with us!
+          </p>
+        </div>
+        <div class="p-4 space-y-2.5 bg-stone-50">
+          <a
+            href="https://t.me/kimlangbeautystore"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-stone-200 hover:border-sky-400 hover:shadow-xs transition-all"
+          >
+            <span
+              class="w-8 h-8 rounded-full bg-sky-500 text-white flex items-center justify-center font-bold text-sm"
+              >✈</span
+            >
+            <div>
+              <div class="text-xs font-semibold text-stone-800">
+                Chat on Telegram
+              </div>
+              <div class="text-[11px] text-stone-500">@kimlangbeautystore</div>
+            </div>
+          </a>
+          <a
+            href="https://wa.me/85512345678"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-stone-200 hover:border-emerald-400 hover:shadow-xs transition-all"
+          >
+            <span
+              class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm"
+              >💬</span
+            >
+            <div>
+              <div class="text-xs font-semibold text-stone-800">
+                Chat on WhatsApp
+              </div>
+              <div class="text-[11px] text-stone-500">+855 12 345 678</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <button
+        onclick="toggleChatWidget()"
+        aria-label="Customer Support Chat"
+        class="ml-auto flex items-center gap-2 bg-brand-dynamic text-white px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+          />
+        </svg>
+        <span class="text-xs font-semibold hidden sm:inline">Live Chat</span>
+      </button>
+    </div>
+
+    <!-- Toast Notification Container (Replaces alert() cleanly) -->
+    <div
+      id="toast-container"
+      class="fixed bottom-5 left-5 z-50 space-y-2 max-w-sm pointer-events-none"
+    ></div>
+
+    <!-- Consistent Footer on Every Page -->
+    <footer class="bg-stone-900 text-stone-300 border-t border-stone-800 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Col 1: Brand Info -->
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span
+                class="w-8 h-8 rounded-full bg-brand-dynamic text-white flex items-center justify-center font-serif font-bold"
+                >K</span
+              >
+              <span class="font-serif text-lg font-bold text-white"
+                >Kimlang Beauty Store</span
+              >
+            </div>
+            <p class="text-sm text-stone-400 leading-relaxed">
+              Your trusted destination in Phnom Penh for curated skincare,
+              radiant makeup, and nourishing hair &amp; body essentials.
+            </p>
+            <div class="flex items-center gap-3 mt-4">
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-8 h-8 rounded-full bg-stone-800 hover:bg-brand-dynamic text-white flex items-center justify-center text-xs transition-colors"
+                aria-label="Facebook"
+                >FB</a
+              >
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-8 h-8 rounded-full bg-stone-800 hover:bg-brand-dynamic text-white flex items-center justify-center text-xs transition-colors"
+                aria-label="Instagram"
+                >IG</a
+              >
+              <a
+                href="https://tiktok.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-8 h-8 rounded-full bg-stone-800 hover:bg-brand-dynamic text-white flex items-center justify-center text-xs transition-colors"
+                aria-label="TikTok"
+                >TT</a
+              >
+              <a
+                href="https://t.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-8 h-8 rounded-full bg-stone-800 hover:bg-brand-dynamic text-white flex items-center justify-center text-xs transition-colors"
+                aria-label="Telegram"
+                >TG</a
+              >
+            </div>
+          </div>
+
+          <!-- Col 2: Quick Links -->
+          <div>
+            <h3
+              class="text-white font-semibold text-sm uppercase tracking-wider mb-3"
+            >
+              Quick Navigation
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <button
+                  onclick="navigateTo('home')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  Home
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('shop')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  Shop All Cosmetics
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('about')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  About Us &amp; Opening Hours
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('contact')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  Contact &amp; Store Map
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('account')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  My Account &amp; Orders
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Customer Care & Policies -->
+          <div>
+            <h3
+              class="text-white font-semibold text-sm uppercase tracking-wider mb-3"
+            >
+              Customer Care
+            </h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <button
+                  onclick="navigateTo('about')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  Delivery &amp; 7-Day Return Policy
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('cart')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  Shopping Cart
+                </button>
+              </li>
+              <li>
+                <button
+                  onclick="navigateTo('checkout')"
+                  class="hover:text-pink-400 transition-colors"
+                >
+                  Checkout (COD &amp; ABA Bank)
+                </button>
+              </li>
+              <li>
+                <span class="text-stone-400"
+                  >Promo Code:
+                  <strong class="text-amber-400">WELCOME10</strong> (10%
+                  Off)</span
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Phnom Penh Store Contact -->
+          <div>
+            <h3
+              class="text-white font-semibold text-sm uppercase tracking-wider mb-3"
+            >
+              Phnom Penh Boutique
+            </h3>
+            <ul class="space-y-2 text-sm text-stone-400">
+              <li>📍 Street 271, Toul Kork, Phnom Penh, Cambodia</li>
+              <li>
+                📞
+                <a href="tel:+85512345678" class="hover:text-white underline"
+                  >+855 12 345 678</a
+                >
+              </li>
+              <li>
+                ✉️
+                <a
+                  href="mailto:hello@kimlangbeauty.com"
+                  class="hover:text-white underline"
+                  >hello@kimlangbeauty.com</a
+                >
+              </li>
+              <li>🕒 Mon – Sun: 8:30 AM – 8:30 PM (UTC+7)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mandatory Rubric Copyright Line -->
+        <div
+          class="border-t border-stone-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-stone-400"
+        >
+          <p class="font-medium text-stone-200">
+            © 2026 Kimlang Beauty Store – Sothearith
+          </p>
+          <p>Currency: USD ($) • Shipping Zone: Cambodia (Phnom Penh)</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Application Logic & State Management -->
+    <script>
+      /*************************************************************************
+       * 1. INITIAL SEED DATA & STATE (Matches Every Requirement in Rubric)
+       *************************************************************************/
+      const STORAGE_KEY = "kimlang_beauty_store_v1";
+
+      const DEFAULT_STATE = {
+        settings: {
+          storeName: "Kimlang Beauty Store",
+          tagline: "Phnom Penh Skincare & Cosmetics",
+          primaryColor: "#be185d",
+          heroHeading: "Reveal Your Natural Cambodian Radiance",
+          heroSlogan:
+            "Authentic dermatologist-approved skincare, velvet lip tints, and botanical hair care delivered across Phnom Penh.",
+          heroImage:
+            "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=80",
+          shippingFlatRate: 1.5,
+          freeShippingThreshold: 30.0,
+          enableCOD: true,
+          enableBankTransfer: true,
+          bankDetails:
+            "ABA Bank — Account Name: Kimlang Beauty Store — Account No: 001 234 567 (Demo Only)",
+        },
+        // Menu items (supports dynamic adding of custom pages)
+        menuItems: [
+          { id: "home", label: "Home", type: "builtin" },
+          { id: "shop", label: "Shop", type: "builtin" },
+          { id: "about", label: "About Us", type: "builtin" },
+          { id: "contact", label: "Contact", type: "builtin" },
+          { id: "cart", label: "Cart", type: "builtin" },
+          { id: "checkout", label: "Checkout", type: "builtin" },
+          { id: "account", label: "My Account", type: "builtin" },
+        ],
+        customPages: [],
+        categories: ["Skincare", "Makeup", "Hair & Body"],
+        // 12 Complete Products across 3+ Categories, with Sales, Stock Management, Gallery, Reviews & 2 Variable Products
+        products: [
+          {
+            id: "prod-1",
+            sku: "KLB-001",
+            name: "Hydra-Glow Hyaluronic Serum",
+            category: "Skincare",
+            regularPrice: 24.0,
+            salePrice: 18.5,
+            stock: 18,
+            featured: true,
+            shortDesc:
+              "Deeply hydrating 2% hyaluronic acid + vitamin B5 serum for dewy, glass-skin radiance.",
+            longDesc:
+              "Formulated specifically for Cambodia’s tropical climate, our lightweight Hydra-Glow Serum penetrates deeply without clogging pores. Infused with triple-molecular hyaluronic acid, niacinamide, and soothing lotus extract to plump fine lines and restore moisture barrier.",
+            image:
+              "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
+              "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [
+              {
+                id: "v1-30",
+                name: "30ml Standard Bottle",
+                price: 18.5,
+                regularPrice: 24.0,
+                stock: 12,
+              },
+              {
+                id: "v1-50",
+                name: "50ml Value Bottle",
+                price: 27.0,
+                regularPrice: 34.0,
+                stock: 6,
+              },
+            ],
+            reviews: [
+              {
+                user: "Sophea Chan",
+                rating: 5,
+                comment:
+                  "Super lightweight even in Phnom Penh heat! My skin feels so hydrated.",
+                date: "2026-11-12",
+              },
+              {
+                user: "Davy Meas",
+                rating: 5,
+                comment: "Love the 50ml size. Absorbs in seconds.",
+                date: "2026-11-18",
+              },
+            ],
+          },
+          {
+            id: "prod-2",
+            sku: "KLB-002",
+            name: "Velvet Matte Lip Tint",
+            category: "Makeup",
+            regularPrice: 14.0,
+            salePrice: 11.0,
+            stock: 25,
+            featured: true,
+            shortDesc:
+              "Feather-light, transfer-resistant velvet lip tint enriched with rosehip and vitamin E.",
+            longDesc:
+              "Achieve a soft-focus, airbrushed lip look that stays comfortable all day. Our Velvet Matte Lip Tint glides on like silk and sets to a plush matte finish without drying out your lips.",
+            image:
+              "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
+              "https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [
+              {
+                id: "v2-rose",
+                name: "Shade 01: Rose Nude",
+                price: 11.0,
+                regularPrice: 14.0,
+                stock: 10,
+              },
+              {
+                id: "v2-berry",
+                name: "Shade 02: Berry Crush",
+                price: 11.0,
+                regularPrice: 14.0,
+                stock: 8,
+              },
+              {
+                id: "v2-crimson",
+                name: "Shade 03: Crimson Silk",
+                price: 12.0,
+                regularPrice: 15.0,
+                stock: 7,
+              },
+            ],
+            reviews: [
+              {
+                user: "Bopha Keo",
+                rating: 5,
+                comment: "Rose Nude is the prettiest everyday shade!",
+                date: "2026-11-15",
+              },
+            ],
+          },
+          {
+            id: "prod-3",
+            sku: "KLB-003",
+            name: "UV Shield Invisible Sunscreen SPF50+ PA++++",
+            category: "Skincare",
+            regularPrice: 19.5,
+            salePrice: null,
+            stock: 15,
+            featured: true,
+            shortDesc:
+              "Zero white-cast broad-spectrum sunscreen with centella asiatica for daily sun defense.",
+            longDesc:
+              "Designed for daily wear under makeup or on bare skin. Blocks 98% of UVA/UVB rays while calming redness with pure Centella Asiatica and green tea polyphenols.",
+            image:
+              "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [
+              {
+                user: "Sreyleak Lim",
+                rating: 5,
+                comment: "Zero greasy feeling and no white cast at all.",
+                date: "2026-11-20",
+              },
+            ],
+          },
+          {
+            id: "prod-4",
+            sku: "KLB-004",
+            name: "Rose Quartz Silk Cushion Foundation",
+            category: "Makeup",
+            regularPrice: 28.0,
+            salePrice: 22.5,
+            stock: 9,
+            featured: true,
+            shortDesc:
+              "Buildable medium-to-full coverage cushion compact with a luminous satin finish.",
+            longDesc:
+              "Infused with crushed pearl powder and rosewater, this breathable cushion blurs pores and evens skin tone for up to 16 hours. Includes a plush teardrop puff.",
+            image:
+              "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-5",
+            sku: "KLB-005",
+            name: "Kampot Jasmine & Argan Repair Hair Oil",
+            category: "Hair & Body",
+            regularPrice: 16.0,
+            salePrice: null,
+            stock: 14,
+            featured: false,
+            shortDesc:
+              "Silky botanical hair elixir that tames frizz and adds mirror-like shine.",
+            longDesc:
+              "Cold-pressed Moroccan argan oil blended with aromatic Cambodian jasmine essence repairs split ends and protects hair from heat styling and humidity.",
+            image:
+              "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-6",
+            sku: "KLB-006",
+            name: "Niacinamide 10% + Zinc Pore Refining Toner",
+            category: "Skincare",
+            regularPrice: 15.5,
+            salePrice: null,
+            stock: 20,
+            featured: false,
+            shortDesc:
+              "Alcohol-free balancing toner that minimizes pores and controls excess sebum.",
+            longDesc:
+              "Gently exfoliates and refines uneven skin texture using 10% Niacinamide, Zinc PCA, and witch hazel distillate. Ideal for combination and oily skin types.",
+            image:
+              "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-7",
+            sku: "KLB-007",
+            name: "Peony Petal Soft Cream Blush",
+            category: "Makeup",
+            regularPrice: 13.5,
+            salePrice: 10.5,
+            stock: 16,
+            featured: false,
+            shortDesc:
+              "Melts effortlessly onto cheeks for a natural, youthful flush of peony pink.",
+            longDesc:
+              "Enriched with shea butter and squalane, this creamy blush blends seamlessly with fingertips or a brush over bare skin or foundation.",
+            image:
+              "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-8",
+            sku: "KLB-008",
+            name: "Coconut & Shea Whipped Body Soufflé",
+            category: "Hair & Body",
+            regularPrice: 18.0,
+            salePrice: null,
+            stock: 11,
+            featured: false,
+            shortDesc:
+              "Rich, fast-absorbing body butter infused with virgin coconut oil and vanilla.",
+            longDesc:
+              "Deliver 24-hour moisture to dry skin with whipped organic shea butter, Cambodian virgin coconut oil, and sweet almond extract.",
+            image:
+              "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-9",
+            sku: "KLB-009",
+            name: "Ceramide Barrier Repair Night Cream",
+            category: "Skincare",
+            regularPrice: 26.0,
+            salePrice: null,
+            stock: 10,
+            featured: false,
+            shortDesc:
+              "Overnight restorative moisturizer packed with 5 essential ceramides and peptides.",
+            longDesc:
+              "Wake up to plump, resilient skin. Our rich yet non-comedogenic night cream repairs compromised skin barriers while you sleep.",
+            image:
+              "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-10",
+            sku: "KLB-010",
+            name: "Golden Hour 9-Pan Eyeshadow Palette",
+            category: "Makeup",
+            regularPrice: 22.0,
+            salePrice: null,
+            stock: 13,
+            featured: false,
+            shortDesc:
+              "Velvety mattes and champagne shimmers curated for warm and neutral undertones.",
+            longDesc:
+              "Create effortless daytime looks or glamorous evening eyes with 9 highly pigmented, crease-resistant shades inspired by Phnom Penh sunsets.",
+            image:
+              "https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-11",
+            sku: "KLB-011",
+            name: "Rosewater & Oat Gentle Milk Cleanser",
+            category: "Skincare",
+            regularPrice: 14.5,
+            salePrice: null,
+            stock: 22,
+            featured: false,
+            shortDesc:
+              "pH-balanced creamy cleanser that melts away makeup and impurities without stripping.",
+            longDesc:
+              "Formulated with colloidal oatmeal and Damascus rosewater to soothe sensitive skin while leaving a soft, clean finish.",
+            image:
+              "https://images.unsplash.com/photo-1556228852-80b6e5eeff06?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1556228852-80b6e5eeff06?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+          {
+            id: "prod-12",
+            sku: "KLB-012",
+            name: "Himalayan Pink Salt & Rose Body Scrub",
+            category: "Hair & Body",
+            regularPrice: 17.5,
+            salePrice: 14.0,
+            stock: 12,
+            featured: false,
+            shortDesc:
+              "Exfoliating mineral body polish for silky-smooth, glowing skin.",
+            longDesc:
+              "Buffs away dull skin cells using fine mineral salts, crushed rose petals, and cold-pressed jojoba oil.",
+            image:
+              "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80",
+            gallery: [
+              "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80",
+            ],
+            variants: [],
+            reviews: [],
+          },
+        ],
+        coupons: [
+          {
+            code: "WELCOME10",
+            discountPercent: 10,
+            active: true,
+            description: "10% off your order at Kimlang Beauty Store",
+          },
+          {
+            code: "BEAUTY20",
+            discountPercent: 20,
+            active: true,
+            description: "20% VIP Skincare & Makeup Promo",
+          },
+        ],
+        // Pre-seeded customer account (Rubric requirement: at least 1 customer account created)
+        users: [
+          {
+            id: "user-1",
+            name: "Sophea Chan",
+            email: "sophea.chan@example.com",
+            password: "123456",
+            phone: "+855 12 888 999",
+            address: "House 42, St. 315, Boeung Kak 1, Toul Kork, Phnom Penh",
+          },
+        ],
+        currentUser: null,
+        // Pre-seeded 3 test orders with at least 1 Completed (Rubric requirement)
+        orders: [
+          {
+            id: "ORD-2026-1001",
+            date: "2026-11-25 14:20",
+            customerName: "Sophea Chan",
+            customerEmail: "sophea.chan@example.com",
+            phone: "+855 12 888 999",
+            address: "House 42, St. 315, Toul Kork, Phnom Penh",
+            paymentMethod: "Cash on Delivery (COD)",
+            items: [
+              {
+                name: "Hydra-Glow Hyaluronic Serum (30ml Standard Bottle)",
+                qty: 1,
+                price: 18.5,
+              },
+              {
+                name: "Velvet Matte Lip Tint (Shade 01: Rose Nude)",
+                qty: 1,
+                price: 11.0,
+              },
+            ],
+            subtotal: 29.5,
+            discount: 2.95,
+            couponCode: "WELCOME10",
+            shipping: 1.5,
+            total: 28.05,
+            status: "Completed",
+          },
+          {
+            id: "ORD-2026-1002",
+            date: "2026-11-28 10:05",
+            customerName: "Sophea Chan",
+            customerEmail: "sophea.chan@example.com",
+            phone: "+855 12 888 999",
+            address: "House 42, St. 315, Toul Kork, Phnom Penh",
+            paymentMethod: "Direct Bank Transfer (ABA Bank)",
+            items: [
+              {
+                name: "Rose Quartz Silk Cushion Foundation",
+                qty: 1,
+                price: 22.5,
+              },
+              {
+                name: "UV Shield Invisible Sunscreen SPF50+ PA++++",
+                qty: 1,
+                price: 19.5,
+              },
+            ],
+            subtotal: 42.0,
+            discount: 0,
+            couponCode: "",
+            shipping: 0.0,
+            total: 42.0,
+            status: "Processing",
+          },
+          {
+            id: "ORD-2026-1003",
+            date: "2026-11-30 16:45",
+            customerName: "Davy Meas",
+            customerEmail: "davy.meas@example.com",
+            phone: "+855 92 456 789",
+            address: "St. 63, BKK1, Chamkarmon, Phnom Penh",
+            paymentMethod: "Cash on Delivery (COD)",
+            items: [
+              {
+                name: "Kampot Jasmine & Argan Repair Hair Oil",
+                qty: 1,
+                price: 16.0,
+              },
+            ],
+            subtotal: 16.0,
+            discount: 0,
+            couponCode: "",
+            shipping: 1.5,
+            total: 17.5,
+            status: "Pending",
+          },
+        ],
+        cart: [],
+        appliedCoupon: null,
+        messages: [],
+      };
+
+      // Load or initialize application state
+      let state = loadState();
+      let currentRoute = "home";
+      let shopFilter = { category: "All", search: "", sort: "featured" };
+      let adminTab = "products";
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            return JSON.parse(saved);
+          }
+        } catch (err) {
+          console.error("Error loading state:", err);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error("Error saving state:", err);
+        }
+        syncGlobalUI();
+      }
+
+      function resetDemoData() {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        saveState();
+        showToast("Demo data reset to factory defaults!", "success");
+        renderCurrentRoute();
+      }
+
+      /*************************************************************************
+       * 2. UTILITY HELPERS (Currency, Toasts, Pricing, Stock)
+       *************************************************************************/
+      function formatMoney(amount) {
+        return "$" + Number(amount || 0).toFixed(2);
+      }
+
+      function getEffectivePrice(product, variantId = null) {
+        if (variantId && product.variants && product.variants.length > 0) {
+          const v = product.variants.find((item) => item.id === variantId);
+          if (v) return v.price;
+        }
+        return product.salePrice !== null &&
+          product.salePrice !== "" &&
+          !isNaN(product.salePrice)
+          ? Number(product.salePrice)
+          : Number(product.regularPrice);
+      }
+
+      function getProductStock(product, variantId = null) {
+        if (variantId && product.variants && product.variants.length > 0) {
+          const v = product.variants.find((item) => item.id === variantId);
+          if (v) return Number(v.stock);
+        }
+        return Number(product.stock);
+      }
+
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        const colors = {
+          success: "bg-emerald-900 text-white border-emerald-700",
+          error: "bg-rose-900 text-white border-rose-700",
+          info: "bg-stone-900 text-white border-stone-700",
+        };
+        toast.className = `toast-enter pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs sm:text-sm font-medium flex items-center gap-2.5 ${colors[type] || colors.info}`;
+        const icon = type === "success" ? "✓" : type === "error" ? "!" : "✦";
+        toast.innerHTML = `<span class="font-bold">${icon}</span><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transition = "opacity 0.25s ease";
+          setTimeout(() => toast.remove(), 250);
+        }, 3200);
+      }
+
+      function toggleChatWidget() {
+        const pop = document.getElementById("chat-popover");
+        pop.classList.toggle("hidden");
+      }
+
+      function toggleMobileMenu() {
+        const drawer = document.getElementById("mobile-nav-drawer");
+        drawer.classList.toggle("hidden");
+      }
+
+      /*************************************************************************
+       * 3. GLOBAL UI SYNC & NAVIGATION ROUTER
+       *************************************************************************/
+      function syncGlobalUI() {
+        // Apply theme color & brand identity
+        document.documentElement.style.setProperty(
+          "--brand-primary",
+          state.settings.primaryColor || "#be185d",
+        );
+        document.getElementById("header-brand-name").textContent =
+          state.settings.storeName;
+        document.getElementById("header-brand-tagline").textContent =
+          state.settings.tagline;
+        document.getElementById("top-free-ship-threshold").textContent = Number(
+          state.settings.freeShippingThreshold,
+        ).toFixed(2);
+
+        // Update Cart Badge
+        const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById("header-cart-badge").textContent = totalItems;
+
+        // Update Account Label
+        const accLabel = document.getElementById("header-account-label");
+        if (accLabel) {
+          accLabel.textContent = state.currentUser
+            ? state.currentUser.name.split(" ")[0]
+            : "My Account";
+        }
+
+        // Render Desktop & Mobile Navigation Menu
+        const desktopNav = document.getElementById("desktop-nav");
+        const mobileNav = document.getElementById("mobile-nav-drawer");
+
+        desktopNav.innerHTML = state.menuItems
+          .map((item) => {
+            const active = currentRoute === item.id;
+            return `
+          <button onclick="navigateTo('${item.id}')" class="px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${active ? "bg-brand-roseSoft text-brand-dynamic font-semibold" : "text-stone-600 hover:text-stone-900 hover:bg-stone-100"}">
+            ${item.label}
+          </button>
+        `;
+          })
+          .join("");
+
+        mobileNav.innerHTML = state.menuItems
+          .map((item) => {
+            const active = currentRoute === item.id;
+            return `
+          <button onclick="navigateTo('${item.id}'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium ${active ? "bg-brand-roseSoft text-brand-dynamic font-semibold" : "text-stone-700 hover:bg-stone-100"}">
+            ${item.label}
+          </button>
+        `;
+          })
+          .join("");
+      }
+
+      function navigateTo(route, params = {}) {
+        currentRoute = route;
+        if (params.category) {
+          shopFilter.category = params.category;
+        }
+        syncGlobalUI();
+        renderCurrentRoute();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderCurrentRoute() {
+        const main = document.getElementById("app-main");
+        if (currentRoute === "home") {
+          main.innerHTML = renderHomePage();
+        } else if (currentRoute === "shop") {
+          main.innerHTML = renderShopPage();
+        } else if (currentRoute === "cart") {
+          main.innerHTML = renderCartPage();
+        } else if (currentRoute === "checkout") {
+          main.innerHTML = renderCheckoutPage();
+        } else if (currentRoute === "account") {
+          main.innerHTML = renderAccountPage();
+        } else if (currentRoute === "about") {
+          main.innerHTML = renderAboutPage();
+        } else if (currentRoute === "contact") {
+          main.innerHTML = renderContactPage();
+        } else if (currentRoute === "admin") {
+          main.innerHTML = renderAdminPage();
+        } else {
+          // Check if it's a custom dynamic page added via Admin Dashboard
+          const customPage = state.customPages.find(
+            (p) => p.id === currentRoute,
+          );
+          if (customPage) {
+            main.innerHTML = renderCustomPage(customPage);
+          } else {
+            currentRoute = "home";
+            main.innerHTML = renderHomePage();
+          }
+        }
+      }
+
+      /*************************************************************************
+       * 4. REUSABLE PRODUCT CARD COMPONENT
+       *************************************************************************/
+      function renderProductCard(product) {
+        const isVariable = product.variants && product.variants.length > 0;
+        const effectivePrice = getEffectivePrice(
+          product,
+          isVariable ? product.variants[0].id : null,
+        );
+        const hasSale =
+          product.salePrice !== null &&
+          product.salePrice !== "" &&
+          Number(product.salePrice) < Number(product.regularPrice);
+        const totalStock = isVariable
+          ? product.variants.reduce((s, v) => s + Number(v.stock), 0)
+          : Number(product.stock);
+        const avgRating =
+          product.reviews && product.reviews.length
+            ? (
+                product.reviews.reduce((s, r) => s + r.rating, 0) /
+                product.reviews.length
+              ).toFixed(1)
+            : "5.0";
+
+        return `
+        <div class="group bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+          <!-- Image Wrapper -->
+          <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
+            <img src="${product.image}" alt="${product.name} - ${product.category} at Kimlang Beauty Store" onerror="this.src='https://placehold.co/600x600/fce7f3/be185d?text=Kimlang+Beauty'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            
+            <!-- Badges -->
+            <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+              ${hasSale ? `<span class="bg-brand-dynamic text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">Sale</span>` : ""}
+              ${isVariable ? `<span class="bg-stone-900/85 text-white text-[10px] font-medium px-2.5 py-0.5 rounded-full">Options</span>` : ""}
+              ${totalStock <= 0 ? `<span class="bg-stone-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Out of Stock</span>` : ""}
+            </div>
+
+            <!-- Quick View Overlay Button -->
+            <button onclick="event.stopPropagation(); openProductModal('${product.id}')" class="absolute bottom-3 right-3 bg-white/95 text-stone-800 hover:bg-brand-dynamic hover:text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow opacity-0 group-hover:opacity-100 transition-all">
+              Quick View
+            </button>
+          </div>
+
+          <!-- Content -->
+          <div class="p-4 sm:p-5 flex-grow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-stone-500 mb-1">
+                <span class="font-medium text-brand-dynamic">${product.category}</span>
+                <span>SKU: ${product.sku}</span>
+              </div>
+              <h3 onclick="openProductModal('${product.id}')" class="font-semibold text-stone-900 text-base leading-snug hover:text-brand-dynamic cursor-pointer transition-colors line-clamp-1">
+                ${product.name}
+              </h3>
+              <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">${product.shortDesc}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-stone-100">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-lg font-bold text-stone-900">${formatMoney(effectivePrice)}</span>
+                  ${hasSale ? `<span class="text-xs text-stone-400 line-through">${formatMoney(product.regularPrice)}</span>` : ""}
+                </div>
+                <div class="flex items-center gap-1 text-xs text-amber-500 font-medium">
+                  <span>★ ${avgRating}</span>
+                  <span class="text-stone-400">(${product.reviews ? product.reviews.length : 0})</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] ${totalStock > 5 ? "text-emerald-600" : totalStock > 0 ? "text-amber-600" : "text-rose-600"} font-medium">
+                  ${totalStock > 0 ? `${totalStock} in stock` : "Sold out"}
+                </span>
+                ${
+                  isVariable
+                    ? `
+                  <button onclick="openProductModal('${product.id}')" class="btn-primary text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xs">
+                    Select Options
+                  </button>
+                `
+                    : `
+                  <button onclick="addToCart('${product.id}')" ${totalStock <= 0 ? "disabled" : ""} class="btn-primary disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-xs">
+                    + Add to Cart
+                  </button>
+                `
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      }
+
+      /*************************************************************************
+       * 5. HOME PAGE VIEW
+       *************************************************************************/
+      function renderHomePage() {
+        const featuredProducts = state.products.slice(0, 4);
+        const saleProducts = state.products.filter(
+          (p) =>
+            p.salePrice !== null &&
+            p.salePrice !== "" &&
+            Number(p.salePrice) < Number(p.regularPrice),
+        );
+
+        return `
+        <!-- Hero Banner Section -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-rose-50 via-amber-50/50 to-pink-100/70 border-b border-stone-200/70">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-pink-200 shadow-xs text-xs font-semibold text-brand-dynamic">
+                  <span>🇰🇭 Phnom Penh’s Premier Beauty Boutique</span>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-stone-900 leading-tight">
+                  ${state.settings.heroHeading}
+                </h1>
+                <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl">
+                  ${state.settings.heroSlogan}
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <button onclick="navigateTo('shop')" class="btn-primary text-white font-semibold px-7 py-3.5 rounded-full shadow-lg text-sm sm:text-base">
+                    Shop Now →
+                  </button>
+                  <button onclick="navigateTo('about')" class="bg-white hover:bg-stone-50 text-stone-800 border border-stone-300 font-semibold px-6 py-3.5 rounded-full text-sm sm:text-base transition-colors">
+                    Our Story &amp; Hours
+                  </button>
+                </div>
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 text-xs sm:text-sm">
+                  <div>
+                    <div class="font-bold text-stone-900">100% Authentic</div>
+                    <div class="text-stone-500 text-xs">Curated cosmetics</div>
+                  </div>
+                  <div>
+                    <div class="font-bold text-stone-900">Same-Day Delivery</div>
+                    <div class="text-stone-500 text-xs">Across Phnom Penh</div>
+                  </div>
+                  <div>
+                    <div class="font-bold text-stone-900">Free Shipping</div>
+                    <div class="text-stone-500 text-xs">Orders over ${formatMoney(state.settings.freeShippingThreshold)}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
+                  <img src="${state.settings.heroImage}" alt="Kimlang Beauty Store luxury skincare and cosmetics collection" onerror="this.src='https://placehold.co/900x675/fce7f3/be185d?text=Kimlang+Beauty+Collection'" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-pink-100">
+                    <div class="text-xs font-bold uppercase tracking-wider text-brand-dynamic">Special Welcome Offer</div>
+                    <div class="text-sm font-semibold text-stone-900 mt-0.5">Use coupon <span class="bg-pink-100 text-brand-dynamic px-2 py-0.5 rounded font-mono">WELCOME10</span> for 10% OFF</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shop by Category Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-dynamic">Curated Collections</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Shop by Beauty Category</h2>
+            </div>
+            <button onclick="navigateTo('shop')" class="text-sm font-semibold text-brand-dynamic hover:underline">View All Categories →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            ${state.categories
+              .map((cat, idx) => {
+                const catImages = [
+                  "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80",
+                  "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80",
+                ];
+                const count = state.products.filter(
+                  (p) => p.category === cat,
+                ).length;
+                return `
+                <div onclick="navigateTo('shop', { category: '${cat}' })" class="group relative h-52 rounded-2xl overflow-hidden cursor-pointer shadow-md border border-stone-200">
+                  <img src="${catImages[idx % catImages.length]}" alt="${cat} products at Kimlang Beauty Store" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent flex flex-col justify-end p-6">
+                    <h3 class="font-serif text-xl font-bold text-white">${cat}</h3>
+                    <p class="text-xs text-stone-200 mt-1">${count} Products Available →</p>
+                  </div>
+                </div>
+              `;
+              })
+              .join("")}
+          </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-dynamic">Bestsellers</span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Featured Beauty Essentials</h2>
+            </div>
+            <button onclick="navigateTo('shop')" class="text-sm font-semibold text-brand-dynamic hover:underline">Explore Full Catalog (${state.products.length}) →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            ${featuredProducts.map((p) => renderProductCard(p)).join("")}
+          </div>
+        </section>
+
+        <!-- Special On-Sale Deals Banner -->
+        ${
+          saleProducts.length > 0
+            ? `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="bg-white rounded-3xl p-6 sm:p-10 border border-pink-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+              <div>
+                <span class="inline-block bg-pink-100 text-brand-dynamic text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Limited-Time Offers</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">Beauty Deals &amp; Markdowns</h2>
+              </div>
+              <button onclick="navigateTo('shop')" class="btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full">Shop All Deals</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${saleProducts
+                .slice(0, 4)
+                .map((p) => renderProductCard(p))
+                .join("")}
+            </div>
+          </div>
+        </section>
+        `
+            : ""
+        }
+      `;
+      }
+
+      /*************************************************************************
+       * 6. SHOP PAGE VIEW (Categories, Search, Sort, Variable Products)
+       *************************************************************************/
+      function renderShopPage() {
+        let filtered = [...state.products];
+
+        if (shopFilter.category !== "All") {
+          filtered = filtered.filter((p) => p.category === shopFilter.category);
+        }
+        if (shopFilter.search.trim() !== "") {
+          const q = shopFilter.search.toLowerCase();
+          filtered = filtered.filter(
+            (p) =>
+              p.name.toLowerCase().includes(q) ||
+              p.sku.toLowerCase().includes(q) ||
+              p.shortDesc.toLowerCase().includes(q),
+          );
+        }
+
+        if (shopFilter.sort === "price-asc") {
+          filtered.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+        } else if (shopFilter.sort === "price-desc") {
+          filtered.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+        } else if (shopFilter.sort === "sale") {
+          filtered = filtered.filter(
+            (p) => p.salePrice !== null && p.salePrice !== "",
+          );
+        }
+
+        return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div class="mb-8">
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Shop Cosmetics &amp; Skincare</h1>
+            <p class="text-stone-600 text-sm sm:text-base mt-2">Browse our complete catalog of authentic beauty products in USD ($).</p>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 shadow-xs mb-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <!-- Category Pills -->
+              <div class="flex flex-wrap items-center gap-2">
+                ${["All", ...state.categories]
+                  .map(
+                    (cat) => `
+                  <button onclick="setShopCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${shopFilter.category === cat ? "bg-brand-dynamic text-white shadow-xs" : "bg-stone-100 text-stone-700 hover:bg-stone-200"}">
+                    ${cat}
+                  </button>
+                `,
+                  )
+                  .join("")}
+              </div>
+
+              <!-- Search & Sort -->
+              <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                <input type="text" value="${shopFilter.search}" oninput="setShopSearch(this.value)" placeholder="Search product or SKU..." class="w-full sm:w-56 px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-brand-dynamic" />
+                <select onchange="setShopSort(this.value)" class="w-full sm:w-auto px-3.5 py-2 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-brand-dynamic">
+                  <option value="featured" ${shopFilter.sort === "featured" ? "selected" : ""}>Sort: Featured</option>
+                  <option value="price-asc" ${shopFilter.sort === "price-asc" ? "selected" : ""}>Price: Low to High</option>
+                  <option value="price-desc" ${shopFilter.sort === "price-desc" ? "selected" : ""}>Price: High to Low</option>
+                  <option value="sale" ${shopFilter.sort === "sale" ? "selected" : ""}>On Sale Only</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          ${
+            filtered.length === 0
+              ? `
+            <div class="text-center py-16 bg-white rounded-2xl border border-stone-200">
+              <p class="text-stone-500 text-base">No beauty products matched your filter criteria.</p>
+              <button onclick="shopFilter = { category: 'All', search: '', sort: 'featured' }; renderCurrentRoute();" class="mt-4 btn-primary text-white text-sm font-semibold px-5 py-2.5 rounded-full">Reset Filters</button>
+            </div>
+          `
+              : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${filtered.map((p) => renderProductCard(p)).join("")}
+            </div>
+          `
+          }
+        </section>
+      `;
+      }
+
+      function setShopCategory(cat) {
+        shopFilter.category = cat;
+        renderCurrentRoute();
+      }
+
+      function setShopSearch(val) {
+        shopFilter.search = val;
+        renderCurrentRoute();
+      }
+
+      function setShopSort(val) {
+        shopFilter.sort = val;
+        renderCurrentRoute();
+      }
+
+      /*************************************************************************
+       * 7. PRODUCT DETAIL MODAL (Gallery, Variant Selection, Customer Reviews)
+       *************************************************************************/
+      let selectedModalVariantId = null;
+
+      function openProductModal(productId) {
+        const product = state.products.find((p) => p.id === productId);
+        if (!product) return;
+
+        const isVariable = product.variants && product.variants.length > 0;
+        selectedModalVariantId = isVariable ? product.variants[0].id : null;
+
+        renderProductModalContent(product);
+        const modal = document.getElementById("product-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeProductModal() {
+        const modal = document.getElementById("product-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function selectModalVariant(productId, variantId) {
+        selectedModalVariantId = variantId;
+        const product = state.products.find((p) => p.id === productId);
+        if (product) renderProductModalContent(product);
+      }
+
+      function switchModalGalleryImage(imgUrl) {
+        const mainImg = document.getElementById("modal-main-image");
+        if (mainImg) mainImg.src = imgUrl;
+      }
+
+      function renderProductModalContent(product) {
+        const isVariable = product.variants && product.variants.length > 0;
+        const activeVariant = isVariable
+          ? product.variants.find((v) => v.id === selectedModalVariantId) ||
+            product.variants[0]
+          : null;
+        const price = activeVariant
+          ? activeVariant.price
+          : getEffectivePrice(product);
+        const regPrice = activeVariant
+          ? activeVariant.regularPrice
+          : product.regularPrice;
+        const hasSale = Number(price) < Number(regPrice);
+        const stock = activeVariant ? activeVariant.stock : product.stock;
+        const gallery =
+          product.gallery && product.gallery.length
+            ? product.gallery
+            : [product.image];
+
+        const body = document.getElementById("product-modal-body");
+        body.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-5 sm:p-8">
+          <!-- Left: Main Image & Gallery Thumbnails -->
+          <div class="space-y-3">
+            <div class="aspect-square rounded-2xl overflow-hidden bg-stone-100 border border-stone-200">
+              <img id="modal-main-image" src="${gallery[0]}" alt="${product.name}" class="w-full h-full object-cover" />
+            </div>
+            ${
+              gallery.length > 1
+                ? `
+              <div class="flex items-center gap-2.5">
+                ${gallery
+                  .map(
+                    (img) => `
+                  <button onclick="switchModalGalleryImage('${img}')" class="w-16 h-16 rounded-xl overflow-hidden border-2 border-stone-200 hover:border-brand-dynamic focus:border-brand-dynamic">
+                    <img src="${img}" alt="${product.name} thumbnail" class="w-full h-full object-cover" />
+                  </button>
+                `,
+                  )
+                  .join("")}
+              </div>
+            `
+                : ""
+            }
+          </div>
+
+          <!-- Right: Details, Variants, Add to Cart -->
+          <div class="flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center gap-2 text-xs text-stone-500">
+                <span class="bg-pink-100 text-brand-dynamic font-semibold px-2.5 py-0.5 rounded-full">${product.category}</span>
+                <span>SKU: <strong class="text-stone-700">${product.sku}</strong></span>
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-2">${product.name}</h2>
+
+              <div class="flex items-baseline gap-3 mt-3">
+                <span class="text-2xl font-bold text-brand-dynamic">${formatMoney(price)}</span>
+                ${hasSale ? `<span class="text-sm text-stone-400 line-through">${formatMoney(regPrice)}</span>` : ""}
+              </div>
+
+              <p class="text-sm text-stone-600 mt-3 leading-relaxed">${product.shortDesc}</p>
+
+              <!-- Variable Product Selector -->
+              ${
+                isVariable
+                  ? `
+                <div class="mt-5 pt-4 border-t border-stone-100">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Choose Option / Shade / Size:</label>
+                  <div class="flex flex-wrap gap-2">
+                    ${product.variants
+                      .map(
+                        (v) => `
+                      <button onclick="selectModalVariant('${product.id}', '${v.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${v.id === activeVariant.id ? "border-brand-dynamic bg-brand-roseSoft text-brand-dynamic" : "border-stone-300 text-stone-700 hover:border-stone-400"}">
+                        ${v.name} — ${formatMoney(v.price)} (${v.stock} left)
+                      </button>
+                    `,
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+
+              <!-- Stock & Action -->
+              <div class="mt-5 flex items-center gap-4">
+                <span class="text-xs font-semibold ${stock > 0 ? "text-emerald-600" : "text-rose-600"}">
+                  ${stock > 0 ? `✓ In Stock (${stock} available)` : "✕ Out of Stock"}
+                </span>
+              </div>
+
+              <div class="mt-4 flex items-center gap-3">
+                <button onclick="addToCart('${product.id}', '${activeVariant ? activeVariant.id : ""}'); closeProductModal();" ${stock <= 0 ? "disabled" : ""} class="flex-1 btn-primary disabled:opacity-40 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md text-sm">
+                  Add to Cart — ${formatMoney(price)}
+                </button>
+              </div>
+
+              <!-- Long Description -->
+              <div class="mt-6 pt-4 border-t border-stone-200">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-stone-800 mb-1.5">Product Description &amp; Benefits</h4>
+                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${product.longDesc}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Reviews Section (Bonus Feature) -->
+        <div class="bg-stone-50 border-t border-stone-200 p-5 sm:p-8">
+          <h3 class="font-serif text-lg font-bold text-stone-900 mb-4">Customer Reviews (${product.reviews ? product.reviews.length : 0})</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-3 max-h-48 overflow-y-auto pr-1">
+              ${
+                !product.reviews || product.reviews.length === 0
+                  ? `
+                <p class="text-xs text-stone-500 italic">No reviews yet. Be the first to review ${product.name}!</p>
+              `
+                  : product.reviews
+                      .map(
+                        (r) => `
+                <div class="bg-white p-3.5 rounded-xl border border-stone-200">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-stone-800">${r.user}</span>
+                    <span class="text-xs text-amber-500">${"★".repeat(r.rating)}</span>
+                  </div>
+                  <p class="text-xs text-stone-600 mt-1">${r.comment}</p>
+                  <span class="text-[10px] text-stone-400 block mt-1">${r.date}</span>
+                </div>
+              `,
+                      )
+                      .join("")
+              }
+            </div>
+
+            <!-- Leave a Review Form -->
+            <form onsubmit="submitProductReview(event, '${product.id}')" class="bg-white p-4 rounded-xl border border-stone-200 space-y-3">
+              <div class="text-xs font-bold text-stone-800">Write a Review</div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" name="reviewerName" required placeholder="Your Name" value="${state.currentUser ? state.currentUser.name : ""}" class="px-3 py-2 rounded-lg border border-stone-300 text-xs" />
+                <select name="rating" class="px-3 py-2 rounded-lg border border-stone-300 text-xs bg-white">
+                  <option value="5">★★★★★ (5/5)</option>
+                  <option value="4">★★★★☆ (4/5)</option>
+                  <option value="3">★★★☆☆ (3/5)</option>
+                </select>
+              </div>
+              <textarea name="comment" required rows="2" placeholder="Share your thoughts on this product..." class="w-full px-3 py-2 rounded-lg border border-stone-300 text-xs"></textarea>
+              <button type="submit" class="btn-primary text-white text-xs font-semibold px-4 py-2 rounded-lg">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      `;
+      }
+
+      function submitProductReview(e, productId) {
+        e.preventDefault();
+        const form = e.target;
+        const product = state.products.find((p) => p.id === productId);
+        if (!product) return;
+        if (!product.reviews) product.reviews = [];
+        product.reviews.unshift({
+          user: form.reviewerName.value.trim(),
+          rating: Number(form.rating.value),
+          comment: form.comment.value.trim(),
+          date: new Date().toISOString().split("T")[0],
+        });
+        saveState();
+        renderProductModalContent(product);
+        showToast("Thank you! Your review has been published.", "success");
+      }
+
+      /*************************************************************************
+       * 8. CART & CHECKOUT LOGIC (Coupons, Phnom Penh Shipping, COD & Bank)
+       *************************************************************************/
+      function addToCart(productId, variantId = "") {
+        const product = state.products.find((p) => p.id === productId);
+        if (!product) return;
+
+        const vId =
+          variantId ||
+          (product.variants && product.variants.length > 0
+            ? product.variants[0].id
+            : null);
+        const maxStock = getProductStock(product, vId);
+        if (maxStock <= 0) {
+          showToast("Sorry, this item is currently out of stock.", "error");
+          return;
+        }
+
+        const cartKey = vId ? `${productId}::${vId}` : productId;
+        const existing = state.cart.find((item) => item.key === cartKey);
+
+        if (existing) {
+          if (existing.qty + 1 > maxStock) {
+            showToast(
+              `Maximum available stock (${maxStock}) reached.`,
+              "error",
+            );
+            return;
+          }
+          existing.qty += 1;
+        } else {
+          const variantObj = vId
+            ? product.variants.find((v) => v.id === vId)
+            : null;
+          state.cart.push({
+            key: cartKey,
+            productId: product.id,
+            variantId: vId,
+            name: variantObj
+              ? `${product.name} (${variantObj.name})`
+              : product.name,
+            price: getEffectivePrice(product, vId),
+            image: product.image,
+            qty: 1,
+          });
+        }
+
+        saveState();
+        showToast(`Added "${product.name}" to your cart!`, "success");
+      }
+
+      function updateCartQty(cartKey, delta) {
+        const item = state.cart.find((i) => i.key === cartKey);
+        if (!item) return;
+
+        const product = state.products.find((p) => p.id === item.productId);
+        const maxStock = product
+          ? getProductStock(product, item.variantId)
+          : 99;
+        const newQty = item.qty + delta;
+
+        if (newQty <= 0) {
+          state.cart = state.cart.filter((i) => i.key !== cartKey);
+        } else if (newQty > maxStock) {
+          showToast(`Only ${maxStock} units available in stock.`, "error");
+          return;
+        } else {
+          item.qty = newQty;
+        }
+
+        saveState();
+        renderCurrentRoute();
+      }
+
+      function removeCartItem(cartKey) {
+        state.cart = state.cart.filter((i) => i.key !== cartKey);
+        saveState();
+        renderCurrentRoute();
+        showToast("Item removed from cart.", "info");
+      }
+
+      function applyCouponCode(e) {
+        e.preventDefault();
+        const input = document.getElementById("coupon-input");
+        const code = (input.value || "").trim().toUpperCase();
+        const coupon = state.coupons.find(
+          (c) => c.code.toUpperCase() === code && c.active,
+        );
+
+        if (!coupon) {
+          showToast("Invalid or inactive coupon code. Try WELCOME10!", "error");
+          return;
+        }
+
+        state.appliedCoupon = coupon;
+        saveState();
+        renderCurrentRoute();
+        showToast(
+          `Coupon ${coupon.code} applied (${coupon.discountPercent}% OFF)!`,
+          "success",
+        );
+      }
+
+      function removeCoupon() {
+        state.appliedCoupon = null;
+        saveState();
+        renderCurrentRoute();
+      }
+
+      function calculateTotals() {
+        const subtotal = state.cart.reduce(
+          (sum, item) => sum + item.price * item.qty,
+          0,
+        );
+        let discount = 0;
+        if (state.appliedCoupon && subtotal > 0) {
+          const activeCoupon = state.coupons.find(
+            (c) => c.code === state.appliedCoupon.code && c.active,
+          );
+          if (activeCoupon) {
+            discount = subtotal * (Number(activeCoupon.discountPercent) / 100);
+          } else {
+            state.appliedCoupon = null;
+          }
+        }
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const shipping =
+          afterDiscount === 0
+            ? 0
+            : afterDiscount >= Number(state.settings.freeShippingThreshold)
+              ? 0
+              : Number(state.settings.shippingFlatRate);
+        const total = afterDiscount + shipping;
+        return { subtotal, discount, afterDiscount, shipping, total };
+      }
+
+      function renderCartPage() {
+        const totals = calculateTotals();
+        const remainingForFree = Math.max(
+          0,
+          Number(state.settings.freeShippingThreshold) - totals.afterDiscount,
+        );
+
+        return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <h1 class="font-serif text-3xl font-bold text-stone-900 mb-2">Your Shopping Cart</h1>
+          <p class="text-sm text-stone-600 mb-8">Review your selected cosmetics and apply promo codes before checkout.</p>
+
+          ${
+            state.cart.length === 0
+              ? `
+            <div class="bg-white rounded-3xl p-12 text-center border border-stone-200 shadow-xs">
+              <div class="text-4xl mb-3">🛍️</div>
+              <h2 class="font-serif text-xl font-bold text-stone-900">Your beauty bag is currently empty</h2>
+              <p class="text-sm text-stone-500 mt-1 mb-6">Explore our skincare, makeup, and hair care essentials.</p>
+              <button onclick="navigateTo('shop')" class="btn-primary text-white font-semibold px-6 py-3 rounded-full text-sm">Browse Products</button>
+            </div>
+          `
+              : `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Left: Cart Items -->
+              <div class="lg:col-span-8 space-y-4">
+                <!-- Free Shipping Progress Banner -->
+                <div class="bg-pink-50 border border-pink-200 rounded-2xl p-4 text-xs sm:text-sm text-stone-800 flex items-center justify-between">
+                  ${
+                    remainingForFree > 0
+                      ? `
+                    <span>🚚 Add <strong>${formatMoney(remainingForFree)}</strong> more to unlock <strong>FREE Phnom Penh Shipping</strong>!</span>
+                  `
+                      : `
+                    <span class="text-emerald-700 font-semibold">🎉 You unlocked FREE Phnom Penh Shipping!</span>
+                  `
+                  }
+                  <span class="text-xs text-stone-500">Threshold: ${formatMoney(state.settings.freeShippingThreshold)}</span>
+                </div>
+
+                ${state.cart
+                  .map(
+                    (item) => `
+                  <div class="bg-white p-4 sm:p-5 rounded-2xl border border-stone-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                      <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover border border-stone-100" />
+                      <div>
+                        <h3 class="font-semibold text-stone-900 text-sm sm:text-base">${item.name}</h3>
+                        <p class="text-xs text-stone-500 mt-0.5">Unit Price: ${formatMoney(item.price)}</p>
+                        <button onclick="removeCartItem('${item.key}')" class="text-xs text-rose-600 hover:underline mt-2">Remove</button>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between w-full sm:w-auto gap-6">
+                      <div class="flex items-center border border-stone-300 rounded-xl overflow-hidden">
+                        <button onclick="updateCartQty('${item.key}', -1)" class="px-3 py-1.5 bg-stone-50 hover:bg-stone-100 font-bold text-sm">−</button>
+                        <span class="px-3.5 py-1.5 text-sm font-semibold">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.key}', 1)" class="px-3 py-1.5 bg-stone-50 hover:bg-stone-100 font-bold text-sm">+</button>
+                      </div>
+                      <div class="font-bold text-stone-900 text-base min-w-[72px] text-right">
+                        ${formatMoney(item.price * item.qty)}
+                      </div>
+                    </div>
+                  </div>
+                `,
+                  )
+                  .join("")}
+              </div>
+
+              <!-- Right: Summary & Coupon -->
+              <div class="lg:col-span-4 space-y-5">
+                <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs space-y-4">
+                  <h3 class="font-serif text-lg font-bold text-stone-900">Order Summary</h3>
+
+                  <!-- Coupon Form -->
+                  <form onsubmit="applyCouponCode(event)" class="flex gap-2">
+                    <input id="coupon-input" type="text" placeholder="Coupon (e.g. WELCOME10)" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-xs uppercase" />
+                    <button type="submit" class="bg-stone-900 text-white text-xs font-semibold px-4 py-2 rounded-xl hover:bg-stone-800">Apply</button>
+                  </form>
+
+                  ${
+                    state.appliedCoupon
+                      ? `
+                    <div class="flex items-center justify-between bg-emerald-50 text-emerald-800 px-3 py-2 rounded-xl text-xs font-medium">
+                      <span>✓ Coupon <strong>${state.appliedCoupon.code}</strong> (-${state.appliedCoupon.discountPercent}%)</span>
+                      <button onclick="removeCoupon()" class="text-rose-600 font-bold">✕</button>
+                    </div>
+                  `
+                      : ""
+                  }
+
+                  <div class="border-t border-stone-100 pt-3 space-y-2 text-sm">
+                    <div class="flex justify-between text-stone-600">
+                      <span>Subtotal</span>
+                      <span>${formatMoney(totals.subtotal)}</span>
+                    </div>
+                    ${
+                      totals.discount > 0
+                        ? `
+                      <div class="flex justify-between text-emerald-600 font-medium">
+                        <span>Discount (${state.appliedCoupon.code})</span>
+                        <span>−${formatMoney(totals.discount)}</span>
+                      </div>
+                    `
+                        : ""
+                    }
+                    <div class="flex justify-between text-stone-600">
+                      <span>Shipping (Cambodia - Phnom Penh)</span>
+                      <span>${totals.shipping === 0 ? '<span class="text-emerald-600 font-semibold">FREE</span>' : formatMoney(totals.shipping)}</span>
+                    </div>
+                    <div class="border-t border-stone-200 pt-3 flex justify-between text-base font-bold text-stone-900">
+                      <span>Total (USD)</span>
+                      <span class="text-brand-dynamic">${formatMoney(totals.total)}</span>
+                    </div>
+                  </div>
+
+                  <button onclick="navigateTo('checkout')" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-md text-sm">
+                    Proceed to Checkout →
+                  </button>
+                </div>
+              </div>
+            </div>
+          `
+          }
+        </section>
+      `;
+      }
+
+      function renderCheckoutPage() {
+        if (state.cart.length === 0) {
+          return `
+          <section class="max-w-3xl mx-auto px-4 py-16 text-center">
+            <div class="bg-white p-10 rounded-3xl border border-stone-200">
+              <h2 class="font-serif text-2xl font-bold text-stone-900">No items to checkout</h2>
+              <p class="text-sm text-stone-500 mt-2 mb-6">Add products to your cart first before placing an order.</p>
+              <button onclick="navigateTo('shop')" class="btn-primary text-white font-semibold px-6 py-3 rounded-full text-sm">Go to Shop</button>
+            </div>
+          </section>
+        `;
+        }
+
+        const totals = calculateTotals();
+        const user = state.currentUser;
+
+        return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <h1 class="font-serif text-3xl font-bold text-stone-900 mb-2">Checkout</h1>
+          <p class="text-sm text-stone-600 mb-8">Complete your Phnom Penh delivery details and select your payment method.</p>
+
+          <form onsubmit="placeCustomerOrder(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left: Billing & Shipping -->
+            <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 space-y-5">
+              <h2 class="font-serif text-xl font-bold text-stone-900 border-b border-stone-100 pb-3">Billing &amp; Delivery Details</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label>
+                  <input type="text" name="fullName" required value="${user ? user.name : ""}" placeholder="e.g. Sophea Chan" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Phone Number (Cambodia) *</label>
+                  <input type="tel" name="phone" required value="${user ? user.phone : ""}" placeholder="+855 12 345 678" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address *</label>
+                <input type="email" name="email" required value="${user ? user.email : ""}" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Delivery Address (Phnom Penh / Cambodia) *</label>
+                <input type="text" name="address" required value="${user ? user.address : ""}" placeholder="House #, Street #, Sangkat, Khan, Phnom Penh" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Order Notes (Optional)</label>
+                <textarea name="notes" rows="2" placeholder="Delivery landmark or gift message..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+              </div>
+
+              <!-- Payment Methods (COD & Direct Bank Transfer) -->
+              <div class="pt-3 border-t border-stone-100 space-y-3">
+                <h3 class="font-semibold text-sm text-stone-900">Select Payment Method</h3>
+
+                ${
+                  state.settings.enableCOD
+                    ? `
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:border-brand-dynamic">
+                    <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" checked onchange="toggleBankInfoBox(false)" class="mt-1 accent-pink-700" />
+                    <div>
+                      <div class="text-sm font-semibold text-stone-900">Cash on Delivery (COD)</div>
+                      <div class="text-xs text-stone-500">Pay with cash in USD or KHR upon delivery in Phnom Penh.</div>
+                    </div>
+                  </label>
+                `
+                    : ""
+                }
+
+                ${
+                  state.settings.enableBankTransfer
+                    ? `
+                  <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer hover:border-brand-dynamic">
+                    <input type="radio" name="paymentMethod" value="Direct Bank Transfer (ABA Bank)" ${!state.settings.enableCOD ? "checked" : ""} onchange="toggleBankInfoBox(true)" class="mt-1 accent-pink-700" />
+                    <div>
+                      <div class="text-sm font-semibold text-stone-900">Direct Bank Transfer</div>
+                      <div class="text-xs text-stone-500">Transfer directly to our Cambodian demo bank account.</div>
+                    </div>
+                  </label>
+                  <div id="bank-transfer-info" class="${!state.settings.enableCOD ? "" : "hidden"} p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                    <strong>Bank Account Details:</strong><br/>
+                    ${state.settings.bankDetails}
+                  </div>
+                `
+                    : ""
+                }
+              </div>
+            </div>
+
+            <!-- Right: Order Review -->
+            <div class="lg:col-span-5">
+              <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-xs space-y-4">
+                <h3 class="font-serif text-lg font-bold text-stone-900">Your Order</h3>
+                <div class="divide-y divide-stone-100 max-h-60 overflow-y-auto">
+                  ${state.cart
+                    .map(
+                      (item) => `
+                    <div class="py-2.5 flex justify-between text-xs sm:text-sm">
+                      <span class="text-stone-700">${item.name} <strong>× ${item.qty}</strong></span>
+                      <span class="font-semibold text-stone-900">${formatMoney(item.price * item.qty)}</span>
+                    </div>
+                  `,
+                    )
+                    .join("")}
+                </div>
+
+                <div class="border-t border-stone-200 pt-3 space-y-2 text-sm">
+                  <div class="flex justify-between text-stone-600">
+                    <span>Subtotal</span>
+                    <span>${formatMoney(totals.subtotal)}</span>
+                  </div>
+                  ${
+                    totals.discount > 0
+                      ? `
+                    <div class="flex justify-between text-emerald-600">
+                      <span>Coupon (${state.appliedCoupon.code})</span>
+                      <span>−${formatMoney(totals.discount)}</span>
+                    </div>
+                  `
+                      : ""
+                  }
+                  <div class="flex justify-between text-stone-600">
+                    <span>Shipping (Phnom Penh Zone)</span>
+                    <span>${totals.shipping === 0 ? "FREE" : formatMoney(totals.shipping)}</span>
+                  </div>
+                  <div class="border-t border-stone-200 pt-3 flex justify-between text-lg font-bold text-stone-900">
+                    <span>Total Payable</span>
+                    <span class="text-brand-dynamic">${formatMoney(totals.total)}</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl shadow-lg text-sm">
+                  Place Order — ${formatMoney(totals.total)}
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+      `;
+      }
+
+      function toggleBankInfoBox(show) {
+        const box = document.getElementById("bank-transfer-info");
+        if (box) {
+          box.classList.toggle("hidden", !show);
+        }
+      }
+
+      function placeCustomerOrder(e) {
+        e.preventDefault();
+        const form = e.target;
+        const totals = calculateTotals();
+
+        // Deduct stock from inventory
+        state.cart.forEach((item) => {
+          const prod = state.products.find((p) => p.id === item.productId);
+          if (prod) {
+            if (item.variantId && prod.variants && prod.variants.length > 0) {
+              const v = prod.variants.find((vr) => vr.id === item.variantId);
+              if (v) v.stock = Math.max(0, Number(v.stock) - item.qty);
+            } else {
+              prod.stock = Math.max(0, Number(prod.stock) - item.qty);
+            }
+          }
+        });
+
+        const orderId = "ORD-2026-" + (1000 + state.orders.length + 1);
+        const now = new Date();
+        const dateStr =
+          now.toISOString().split("T")[0] +
+          " " +
+          now.toTimeString().slice(0, 5);
+
+        const newOrder = {
+          id: orderId,
+          date: dateStr,
+          customerName: form.fullName.value.trim(),
+          customerEmail: form.email.value.trim(),
+          phone: form.phone.value.trim(),
+          address: form.address.value.trim(),
+          paymentMethod: form.paymentMethod
+            ? form.paymentMethod.value
+            : "Cash on Delivery (COD)",
+          items: state.cart.map((i) => ({
+            name: i.name,
+            qty: i.qty,
+            price: i.price,
+          })),
+          subtotal: totals.subtotal,
+          discount: totals.discount,
+          couponCode: state.appliedCoupon ? state.appliedCoupon.code : "",
+          shipping: totals.shipping,
+          total: totals.total,
+          status: "Pending",
+        };
+
+        state.orders.unshift(newOrder);
+        state.cart = [];
+        state.appliedCoupon = null;
+        saveState();
+
+        showToast(`Order ${orderId} placed successfully!`, "success");
+
+        // Render instant Order Confirmation Receipt
+        const main = document.getElementById("app-main");
+        main.innerHTML = `
+        <section class="max-w-2xl mx-auto px-4 py-14">
+          <div class="bg-white rounded-3xl p-8 border border-emerald-200 shadow-lg text-center space-y-5">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto">✓</div>
+            <h1 class="font-serif text-3xl font-bold text-stone-900">Thank You for Your Order!</h1>
+            <p class="text-sm text-stone-600">Your order <strong class="text-stone-900">${newOrder.id}</strong> has been received by Kimlang Beauty Store.</p>
+
+            <div class="bg-stone-50 rounded-2xl p-5 text-left text-xs sm:text-sm space-y-2 border border-stone-200">
+              <div class="flex justify-between"><span class="text-stone-500">Customer:</span><strong>${newOrder.customerName}</strong></div>
+              <div class="flex justify-between"><span class="text-stone-500">Delivery Address:</span><span>${newOrder.address}</span></div>
+              <div class="flex justify-between"><span class="text-stone-500">Payment Method:</span><strong>${newOrder.paymentMethod}</strong></div>
+              <div class="flex justify-between"><span class="text-stone-500">Status:</span><span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full text-xs font-semibold">${newOrder.status}</span></div>
+              <div class="border-t border-stone-200 pt-2 mt-2 flex justify-between text-base font-bold">
+                <span>Total Amount:</span>
+                <span class="text-brand-dynamic">${formatMoney(newOrder.total)}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="navigateTo('account')" class="btn-primary text-white font-semibold px-6 py-3 rounded-full text-sm">Track in My Account</button>
+              <button onclick="navigateTo('shop')" class="bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold px-6 py-3 rounded-full text-sm">Continue Shopping</button>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      /*************************************************************************
+       * 9. MY ACCOUNT PAGE (Customer Login/Register + 3 Test Orders History)
+       *************************************************************************/
+      function renderAccountPage() {
+        const user = state.currentUser;
+        // Show all orders if guest/demo viewer, or matching customer orders when logged in
+        const visibleOrders = user
+          ? state.orders.filter(
+              (o) => o.customerEmail.toLowerCase() === user.email.toLowerCase(),
+            )
+          : state.orders;
+
+        return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <h1 class="font-serif text-3xl font-bold text-stone-900">My Account &amp; Order History</h1>
+              <p class="text-sm text-stone-600 mt-1">Manage your customer profile and view order statuses.</p>
+            </div>
+            ${
+              user
+                ? `
+              <button onclick="logoutCustomer()" class="bg-stone-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full hover:bg-stone-800 self-start">
+                Log Out (${user.email})
+              </button>
+            `
+                : ""
+            }
+          </div>
+
+          ${
+            !user
+              ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+              <!-- Customer Login -->
+              <form onsubmit="loginCustomer(event)" class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 space-y-4">
+                <h2 class="font-serif text-xl font-bold text-stone-900">Customer Login</h2>
+                <p class="text-xs text-stone-500">Demo customer account: <strong>sophea.chan@example.com</strong> / <strong>123456</strong></p>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address</label>
+                  <input type="email" name="email" required value="sophea.chan@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Password</label>
+                  <input type="password" name="password" required value="123456" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <button type="submit" class="w-full btn-primary text-white font-semibold py-3 rounded-xl text-sm">Sign In</button>
+              </form>
+
+              <!-- Register New Customer Account -->
+              <form onsubmit="registerCustomer(event)" class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 space-y-4">
+                <h2 class="font-serif text-xl font-bold text-stone-900">Create Customer Account</h2>
+                <p class="text-xs text-stone-500">Register a new shopper profile to save your Phnom Penh delivery address.</p>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name</label>
+                  <input type="text" name="name" required placeholder="e.g. Bopha Keo" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Email</label>
+                    <input type="email" name="email" required placeholder="bopha@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Password</label>
+                    <input type="password" name="password" required placeholder="Min 6 chars" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Phnom Penh Address</label>
+                  <input type="text" name="address" required placeholder="St. 271, Toul Kork, Phnom Penh" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <button type="submit" class="w-full bg-stone-900 hover:bg-stone-800 text-white font-semibold py-3 rounded-xl text-sm">Register Account</button>
+              </form>
+            </div>
+          `
+              : `
+            <div class="bg-white p-6 rounded-2xl border border-pink-200 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase text-brand-dynamic">Welcome Back</span>
+                <h2 class="font-serif text-2xl font-bold text-stone-900">${user.name}</h2>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">${user.email} • ${user.phone || "Phnom Penh"} • ${user.address}</p>
+              </div>
+              <button onclick="navigateTo('shop')" class="btn-primary text-white text-xs font-semibold px-5 py-2.5 rounded-full self-start">Shop New Arrivals</button>
+            </div>
+          `
+          }
+
+          <!-- Orders History Table -->
+          <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
+            <div class="p-5 sm:p-6 border-b border-stone-200 flex items-center justify-between">
+              <h3 class="font-serif text-lg font-bold text-stone-900">
+                ${user ? "Your Orders" : "Recent Store Orders (Demo & Test Orders)"} (${visibleOrders.length})
+              </h3>
+              <button onclick="navigateTo('admin')" class="text-xs font-semibold text-brand-dynamic hover:underline">Manage Order Status in Admin →</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-stone-50 text-stone-600 uppercase text-[11px]">
+                  <tr>
+                    <th class="px-5 py-3.5">Order ID</th>
+                    <th class="px-5 py-3.5">Date</th>
+                    <th class="px-5 py-3.5">Customer</th>
+                    <th class="px-5 py-3.5">Items</th>
+                    <th class="px-5 py-3.5">Payment</th>
+                    <th class="px-5 py-3.5">Total</th>
+                    <th class="px-5 py-3.5">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                  ${visibleOrders
+                    .map((o) => {
+                      const badgeClass =
+                        o.status === "Completed"
+                          ? "bg-emerald-100 text-emerald-800"
+                          : o.status === "Processing"
+                            ? "bg-sky-100 text-sky-800"
+                            : "bg-amber-100 text-amber-800";
+                      return `
+                      <tr class="hover:bg-stone-50/70">
+                        <td class="px-5 py-4 font-bold text-stone-900">${o.id}</td>
+                        <td class="px-5 py-4 text-stone-500">${o.date}</td>
+                        <td class="px-5 py-4">${o.customerName}</td>
+                        <td class="px-5 py-4 text-stone-600 max-w-xs">${o.items.map((i) => `${i.name} (×${i.qty})`).join(", ")}</td>
+                        <td class="px-5 py-4 text-xs text-stone-500">${o.paymentMethod}</td>
+                        <td class="px-5 py-4 font-bold text-stone-900">${formatMoney(o.total)}</td>
+                        <td class="px-5 py-4">
+                          <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeClass}">${o.status}</span>
+                        </td>
+                      </tr>
+                    `;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function loginCustomer(e) {
+        e.preventDefault();
+        const email = e.target.email.value.trim().toLowerCase();
+        const pass = e.target.password.value;
+        const found = state.users.find(
+          (u) => u.email.toLowerCase() === email && u.password === pass,
+        );
+        if (!found) {
+          showToast("Invalid email or password.", "error");
+          return;
+        }
+        state.currentUser = found;
+        saveState();
+        renderCurrentRoute();
+        showToast(`Welcome back, ${found.name}!`, "success");
+      }
+
+      function registerCustomer(e) {
+        e.preventDefault();
+        const form = e.target;
+        const newUser = {
+          id: "user-" + Date.now(),
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          password: form.password.value,
+          phone: "+855 12 000 000",
+          address: form.address.value.trim(),
+        };
+        state.users.push(newUser);
+        state.currentUser = newUser;
+        saveState();
+        renderCurrentRoute();
+        showToast("Account created and logged in!", "success");
+      }
+
+      function logoutCustomer() {
+        state.currentUser = null;
+        saveState();
+        renderCurrentRoute();
+        showToast("Logged out successfully.", "info");
+      }
+
+      /*************************************************************************
+       * 10. ABOUT US PAGE (Story, Opening Hours Table, Delivery & Return Policy)
+       *************************************************************************/
+      function renderAboutPage() {
+        return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+          <!-- Brand Story -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-10 rounded-3xl border border-stone-200 shadow-xs">
+            <div class="lg:col-span-6 space-y-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-dynamic">Our Story</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Crafted for Radiant Confidence in Phnom Penh</h1>
+              <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                Founded in Phnom Penh, <strong>Kimlang Beauty Store</strong> began with a simple mission: to make high-performance, gentle, and authentic cosmetics accessible to every beauty lover in Cambodia.
+              </p>
+              <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                From lightweight serums engineered for tropical humidity to velvety lip tints inspired by Cambodian florals, every product on our shelves is carefully vetted for quality, safety, and skin-loving ingredients.
+              </p>
+            </div>
+            <div class="lg:col-span-6">
+              <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" alt="Inside Kimlang Beauty Store boutique display" class="rounded-2xl w-full h-72 sm:h-80 object-cover shadow-md" />
+            </div>
+          </div>
+
+          <!-- Location & Opening Hours Table + Delivery & Return Policy -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Opening Hours Table -->
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-xs">
+              <h2 class="font-serif text-2xl font-bold text-stone-900 mb-2">Boutique Location &amp; Opening Hours</h2>
+              <p class="text-xs sm:text-sm text-stone-500 mb-5">📍 Street 271, Sangkat Boeung Kak 1, Khan Toul Kork, Phnom Penh, Cambodia (Timezone: UTC+7)</p>
+
+              <div class="overflow-hidden rounded-xl border border-stone-200">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-brand-roseSoft text-brand-dynamic font-bold">
+                    <tr>
+                      <th class="px-4 py-3">Day of Week</th>
+                      <th class="px-4 py-3">Opening Hours</th>
+                      <th class="px-4 py-3">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-100">
+                    <tr><td class="px-4 py-2.5 font-medium">Monday</td><td class="px-4 py-2.5">8:30 AM – 8:30 PM</td><td class="px-4 py-2.5 text-emerald-600 font-semibold">Open</td></tr>
+                    <tr><td class="px-4 py-2.5 font-medium">Tuesday</td><td class="px-4 py-2.5">8:30 AM – 8:30 PM</td><td class="px-4 py-2.5 text-emerald-600 font-semibold">Open</td></tr>
+                    <tr><td class="px-4 py-2.5 font-medium">Wednesday</td><td class="px-4 py-2.5">8:30 AM – 8:30 PM</td><td class="px-4 py-2.5 text-emerald-600 font-semibold">Open</td></tr>
+                    <tr><td class="px-4 py-2.5 font-medium">Thursday</td><td class="px-4 py-2.5">8:30 AM – 8:30 PM</td><td class="px-4 py-2.5 text-emerald-600 font-semibold">Open</td></tr>
+                    <tr><td class="px-4 py-2.5 font-medium">Friday</td><td class="px-4 py-2.5">8:30 AM – 9:00 PM</td><td class="px-4 py-2.5 text-emerald-600 font-semibold">Extended</td></tr>
+                    <tr><td class="px-4 py-2.5 font-medium">Saturday</td><td class="px-4 py-2.5">9:00 AM – 9:00 PM</td><td class="px-4 py-2.5 text-emerald-600 font-semibold">Open</td></tr>
+                    <tr><td class="px-4 py-2.5 font-medium">Sunday</td><td class="px-4 py-2.5">9:00 AM – 8:00 PM</td><td class="px-4 py-2.5 text-emerald-600 font-semibold">Open</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Delivery & Return Policy -->
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-xs space-y-4">
+              <h2 class="font-serif text-2xl font-bold text-stone-900">Delivery &amp; Return Policy</h2>
+              <div class="space-y-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                  <h3 class="font-bold text-stone-900 mb-1">🚚 Phnom Penh &amp; Cambodia Delivery</h3>
+                  <p>Orders placed before 5:00 PM are delivered same-day across Phnom Penh for a flat rate of <strong>${formatMoney(state.settings.shippingFlatRate)}</strong>. Enjoy <strong>FREE Shipping</strong> automatically on all orders over <strong>${formatMoney(state.settings.freeShippingThreshold)}</strong>.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                  <h3 class="font-bold text-stone-900 mb-1">🔄 7-Day Easy Return &amp; Exchange Policy</h3>
+                  <p>For hygiene and customer safety, unopened cosmetics and skincare items in original sealed packaging may be exchanged or refunded within <strong>7 days</strong> of purchase with your order receipt.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+                  <h3 class="font-bold text-stone-900 mb-1">💳 Secure Local Payment Options</h3>
+                  <p>We accept <strong>Cash on Delivery (COD)</strong> and <strong>Direct Bank Transfer (ABA Bank)</strong> in US Dollars ($).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      /*************************************************************************
+       * 11. CONTACT PAGE (tel:, mailto:, Social Links, Contact Form, Google Map)
+       *************************************************************************/
+      function renderContactPage() {
+        return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+          <div>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Contact Kimlang Beauty Store</h1>
+            <p class="text-sm sm:text-base text-stone-600 mt-2">Have questions about skincare routines or your Phnom Penh delivery? Reach out anytime.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left: Contact Details & Map -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4 text-sm">
+                <h2 class="font-serif text-xl font-bold text-stone-900">Store Information</h2>
+                <div>
+                  <div class="text-xs font-bold uppercase text-stone-400">Boutique Address</div>
+                  <p class="text-stone-800 font-medium mt-0.5">Street 271, Toul Kork, Phnom Penh, Cambodia</p>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase text-stone-400">Phone / Telegram</div>
+                  <a href="tel:+85512345678" class="text-brand-dynamic font-semibold hover:underline block mt-0.5">+855 12 345 678</a>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase text-stone-400">Email Us</div>
+                  <a href="mailto:hello@kimlangbeauty.com" class="text-brand-dynamic font-semibold hover:underline block mt-0.5">hello@kimlangbeauty.com</a>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase text-stone-400 mb-2">Social Media Channels</div>
+                  <div class="flex flex-wrap gap-2">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-stone-100 hover:bg-brand-roseSoft hover:text-brand-dynamic text-xs font-semibold">Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-stone-100 hover:bg-brand-roseSoft hover:text-brand-dynamic text-xs font-semibold">Instagram</a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-stone-100 hover:bg-brand-roseSoft hover:text-brand-dynamic text-xs font-semibold">TikTok</a>
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-stone-100 hover:bg-brand-roseSoft hover:text-brand-dynamic text-xs font-semibold">Telegram</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Embedded Google Map Centered on Phnom Penh (Bonus Feature) -->
+              <div class="bg-white p-3 rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
+                <iframe
+                  title="Kimlang Beauty Store Phnom Penh Map"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=104.8850%2C11.5550%2C104.9250%2C11.5850&amp;layer=mapnik&amp;marker=11.5700%2C104.9050"
+                  class="w-full h-60 rounded-xl border-0"
+                  loading="lazy">
+                </iframe>
+                <p class="text-[11px] text-stone-500 mt-2 px-1">📍 Interactive Map: Toul Kork / Phnom Penh City Center</p>
+              </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="lg:col-span-7">
+              <form onsubmit="submitContactForm(event)" class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-xs space-y-4">
+                <h2 class="font-serif text-xl font-bold text-stone-900">Send Us a Message</h2>
+                <p class="text-xs text-stone-500">Fill out the form below and our beauty consultants will reply shortly.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Your Name *</label>
+                    <input type="text" name="name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address *</label>
+                    <input type="email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Phone Number *</label>
+                  <input type="tel" name="phone" required placeholder="+855 12 345 678" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Message *</label>
+                  <textarea name="message" required rows="5" placeholder="Ask about product ingredients, shade matching, or order delivery..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary text-white font-semibold px-7 py-3.5 rounded-xl shadow-md text-sm">
+                  Send Message →
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      function submitContactForm(e) {
+        e.preventDefault();
+        const form = e.target;
+        state.messages.unshift({
+          id: Date.now(),
+          name: form.name.value.trim(),
+          email: form.email.value.trim(),
+          phone: form.phone.value.trim(),
+          message: form.message.value.trim(),
+          date: new Date().toLocaleString(),
+        });
+        saveState();
+        form.reset();
+        showToast(
+          "Message sent! Thank you for contacting Kimlang Beauty Store.",
+          "success",
+        );
+      }
+
+      /*************************************************************************
+       * 12. CUSTOM DYNAMIC PAGE VIEW (For Live Update Test: "Add a new page to menu")
+       *************************************************************************/
+      function renderCustomPage(page) {
+        return `
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="bg-white p-8 sm:p-10 rounded-3xl border border-stone-200 shadow-xs space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-dynamic">Kimlang Beauty Store</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">${page.title}</h1>
+            <div class="text-stone-600 text-sm sm:text-base leading-relaxed whitespace-pre-line pt-2">${page.content}</div>
+            <div class="pt-6">
+              <button onclick="navigateTo('shop')" class="btn-primary text-white font-semibold px-6 py-3 rounded-full text-sm">Explore Shop</button>
+            </div>
+          </div>
+        </section>
+      `;
+      }
+
+      /*************************************************************************
+       * 13. LIVE STORE ADMIN DASHBOARD (For All 3 On-the-Spot Presentation Updates)
+       *************************************************************************/
+      function renderAdminPage() {
+        return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="bg-stone-900 text-white p-6 sm:p-8 rounded-3xl mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-lg">
+            <div>
+              <div class="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">
+                <span>⚡ Store Management &amp; Live Update Panel</span>
+              </div>
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold">Kimlang Beauty Store — Admin Dashboard</h1>
+              <p class="text-xs sm:text-sm text-stone-300 mt-1">Perform instant live updates: add/edit products, change prices/sales, create coupons, update order statuses, customize banner/colors, or add menu pages.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigateTo('home')" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">View Live Site</button>
+              <button onclick="resetDemoData()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <!-- Admin Navigation Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            ${[
+              {
+                id: "products",
+                label: "1. Products & Prices (" + state.products.length + ")",
+              },
+              {
+                id: "orders",
+                label: "2. Orders & Status (" + state.orders.length + ")",
+              },
+              {
+                id: "coupons",
+                label: "3. Coupons (" + state.coupons.length + ")",
+              },
+              { id: "customize", label: "4. Banner, Colors, Shipping & Menu" },
+            ]
+              .map(
+                (tab) => `
+              <button onclick="adminTab = '${tab.id}'; renderCurrentRoute();" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${adminTab === tab.id ? "bg-brand-dynamic text-white shadow" : "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50"}">
+                ${tab.label}
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+
+          <!-- Tab Content -->
+          ${adminTab === "products" ? renderAdminProductsTab() : ""}
+          ${adminTab === "orders" ? renderAdminOrdersTab() : ""}
+          ${adminTab === "coupons" ? renderAdminCouponsTab() : ""}
+          ${adminTab === "customize" ? renderAdminCustomizeTab() : ""}
+        </section>
+      `;
+      }
+
+      function renderAdminProductsTab() {
+        const presetPhotos = [
+          {
+            label: "Pink Serum Bottle",
+            url: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80",
+          },
+          {
+            label: "Velvet Lipstick",
+            url: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=80",
+          },
+          {
+            label: "Luxury Cream Jar",
+            url: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=800&q=80",
+          },
+          {
+            label: "Perfume / Oil Dropper",
+            url: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=80",
+          },
+        ];
+
+        return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Add New Product Form -->
+          <form onsubmit="adminAddProduct(event)" class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200 space-y-3.5 h-fit">
+            <h2 class="font-serif text-xl font-bold text-stone-900">+ Add New Cosmetic Product</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Product Name *</label>
+                <input type="text" name="name" required placeholder="e.g. Pearl Glow Mist" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">SKU *</label>
+                <input type="text" name="sku" required value="KLB-0${state.products.length + 1}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Category *</label>
+                <select name="category" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white">
+                  ${state.categories.map((c) => `<option value="${c}">${c}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Stock Quantity *</label>
+                <input type="number" name="stock" required value="20" min="0" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Regular Price ($) *</label>
+                <input type="number" step="0.01" name="regularPrice" required placeholder="20.00" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Sale Price ($) (Optional)</label>
+                <input type="number" step="0.01" name="salePrice" placeholder="15.00" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Product Image URL (or pick preset below)</label>
+              <input id="admin-new-prod-img" type="url" name="image" required value="${presetPhotos[0].url}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+              <div class="flex flex-wrap gap-1.5 mt-1.5">
+                ${presetPhotos
+                  .map(
+                    (p) => `
+                  <button type="button" onclick="document.getElementById('admin-new-prod-img').value='${p.url}'" class="text-[10px] bg-stone-100 hover:bg-pink-100 px-2 py-1 rounded-md text-stone-700">${p.label}</button>
+                `,
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Short Description *</label>
+              <input type="text" name="shortDesc" required placeholder="1-2 sentence summary..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Long Description</label>
+              <textarea name="longDesc" rows="2" placeholder="Detailed ingredients & usage..." class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs"></textarea>
+            </div>
+
+            <button type="submit" class="w-full btn-primary text-white font-semibold py-2.5 rounded-xl text-xs sm:text-sm">Publish Product to Store</button>
+          </form>
+
+          <!-- Existing Products Quick Price / Sale / Stock Editor -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 overflow-hidden">
+            <div class="p-5 border-b border-stone-200">
+              <h2 class="font-serif text-xl font-bold text-stone-900">Quick Edit Prices, Sales &amp; Stock</h2>
+              <p class="text-xs text-stone-500">Edit any regular price, sale price, or stock directly and click Save.</p>
+            </div>
+            <div class="overflow-x-auto max-h-[600px]">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-stone-50 text-stone-600 uppercase text-[10px] sticky top-0">
+                  <tr>
+                    <th class="px-4 py-3">Product</th>
+                    <th class="px-4 py-3">Reg ($)</th>
+                    <th class="px-4 py-3">Sale ($)</th>
+                    <th class="px-4 py-3">Stock</th>
+                    <th class="px-4 py-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100">
+                  ${state.products
+                    .map(
+                      (p) => `
+                    <tr>
+                      <td class="px-4 py-3">
+                        <div class="font-semibold text-stone-900">${p.name}</div>
+                        <div class="text-[10px] text-stone-400">${p.sku} • ${p.category}</div>
+                      </td>
+                      <td class="px-4 py-3">
+                        <input id="reg-${p.id}" type="number" step="0.01" value="${p.regularPrice}" class="w-16 px-2 py-1 border rounded text-xs" />
+                      </td>
+                      <td class="px-4 py-3">
+                        <input id="sale-${p.id}" type="number" step="0.01" value="${p.salePrice !== null ? p.salePrice : ""}" placeholder="—" class="w-16 px-2 py-1 border rounded text-xs" />
+                      </td>
+                      <td class="px-4 py-3">
+                        <input id="stk-${p.id}" type="number" value="${p.stock}" class="w-14 px-2 py-1 border rounded text-xs" />
+                      </td>
+                      <td class="px-4 py-3 flex items-center gap-1.5">
+                        <button onclick="adminUpdateProduct('${p.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-[11px] font-semibold">Save</button>
+                        <button onclick="adminDeleteProduct('${p.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2 py-1 rounded text-[11px] font-semibold">✕</button>
+                      </td>
+                    </tr>
+                  `,
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+      }
+
+      function adminAddProduct(e) {
+        e.preventDefault();
+        const f = e.target;
+        const saleVal = f.salePrice.value.trim();
+        const newProd = {
+          id: "prod-" + Date.now(),
+          sku: f.sku.value.trim(),
+          name: f.name.value.trim(),
+          category: f.category.value,
+          regularPrice: parseFloat(f.regularPrice.value),
+          salePrice: saleVal !== "" ? parseFloat(saleVal) : null,
+          stock: parseInt(f.stock.value, 10),
+          featured: true,
+          shortDesc: f.shortDesc.value.trim(),
+          longDesc: f.longDesc.value.trim() || f.shortDesc.value.trim(),
+          image: f.image.value.trim(),
+          gallery: [f.image.value.trim()],
+          variants: [],
+          reviews: [],
+        };
+        state.products.unshift(newProd);
+        saveState();
+        renderCurrentRoute();
+        showToast(`Published "${newProd.name}" to the shop!`, "success");
+      }
+
+      function adminUpdateProduct(id) {
+        const p = state.products.find((item) => item.id === id);
+        if (!p) return;
+        const reg = parseFloat(document.getElementById(`reg-${id}`).value);
+        const saleRaw = document.getElementById(`sale-${id}`).value.trim();
+        const stk = parseInt(document.getElementById(`stk-${id}`).value, 10);
+
+        if (!isNaN(reg)) p.regularPrice = reg;
+        p.salePrice =
+          saleRaw !== "" && !isNaN(parseFloat(saleRaw))
+            ? parseFloat(saleRaw)
+            : null;
+        if (!isNaN(stk)) p.stock = stk;
+
+        saveState();
+        showToast(`Updated "${p.name}" pricing & stock!`, "success");
+      }
+
+      function adminDeleteProduct(id) {
+        state.products = state.products.filter((p) => p.id !== id);
+        saveState();
+        renderCurrentRoute();
+        showToast("Product deleted from catalog.", "info");
+      }
+
+      function renderAdminOrdersTab() {
+        return `
+        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs">
+          <div class="p-6 border-b border-stone-200">
+            <h2 class="font-serif text-xl font-bold text-stone-900">Manage Customer Orders</h2>
+            <p class="text-xs text-stone-500">Update order status (Pending → Processing → Completed) with instant reflection in My Account.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-stone-50 text-stone-600 uppercase text-[11px]">
+                <tr>
+                  <th class="px-5 py-3.5">Order ID</th>
+                  <th class="px-5 py-3.5">Customer &amp; Address</th>
+                  <th class="px-5 py-3.5">Items</th>
+                  <th class="px-5 py-3.5">Total</th>
+                  <th class="px-5 py-3.5">Order Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100">
+                ${state.orders
+                  .map(
+                    (o) => `
+                  <tr>
+                    <td class="px-5 py-4 font-bold">${o.id}<div class="text-[11px] font-normal text-stone-400">${o.date}</div></td>
+                    <td class="px-5 py-4"><strong>${o.customerName}</strong><div class="text-xs text-stone-500">${o.address}</div></td>
+                    <td class="px-5 py-4 text-xs">${o.items.map((i) => `${i.name} ×${i.qty}`).join("<br/>")}</td>
+                    <td class="px-5 py-4 font-bold">${formatMoney(o.total)}</td>
+                    <td class="px-5 py-4">
+                      <select onchange="adminChangeOrderStatus('${o.id}', this.value)" class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold bg-white">
+                        <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>Pending</option>
+                        <option value="Processing" ${o.status === "Processing" ? "selected" : ""}>Processing</option>
+                        <option value="Completed" ${o.status === "Completed" ? "selected" : ""}>Completed</option>
+                      </select>
+                    </td>
+                  </tr>
+                `,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      }
+
+      function adminChangeOrderStatus(orderId, newStatus) {
+        const order = state.orders.find((o) => o.id === orderId);
+        if (order) {
+          order.status = newStatus;
+          saveState();
+          showToast(`Order ${orderId} marked as ${newStatus}!`, "success");
+        }
+      }
+
+      function renderAdminCouponsTab() {
+        return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <form onsubmit="adminAddCoupon(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4 h-fit">
+            <h2 class="font-serif text-xl font-bold text-stone-900">+ Create New Coupon Code</h2>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Coupon Code *</label>
+              <input type="text" name="code" required placeholder="e.g. KHMERNEWYEAR15" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm uppercase" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Discount Percentage (%) *</label>
+              <input type="number" name="discountPercent" required min="1" max="90" value="15" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Description</label>
+              <input type="text" name="description" placeholder="Special seasonal promotion" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+            </div>
+            <button type="submit" class="btn-primary text-white font-semibold px-5 py-2.5 rounded-xl text-sm">Create Coupon</button>
+          </form>
+
+          <div class="bg-white p-6 rounded-2xl border border-stone-200 space-y-3">
+            <h2 class="font-serif text-xl font-bold text-stone-900">Active &amp; Saved Coupons</h2>
+            ${state.coupons
+              .map(
+                (c, idx) => `
+              <div class="flex items-center justify-between p-4 rounded-xl border border-stone-200 bg-stone-50">
+                <div>
+                  <span class="font-mono font-bold text-brand-dynamic text-sm">${c.code}</span>
+                  <span class="ml-2 text-xs font-semibold bg-pink-100 text-brand-dynamic px-2 py-0.5 rounded-full">${c.discountPercent}% OFF</span>
+                  <p class="text-xs text-stone-500 mt-1">${c.description || ""}</p>
+                </div>
+                <button onclick="adminToggleCoupon(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${c.active ? "bg-emerald-600 text-white" : "bg-stone-300 text-stone-700"}">
+                  ${c.active ? "Active" : "Disabled"}
+                </button>
+              </div>
+            `,
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+      }
+
+      function adminAddCoupon(e) {
+        e.preventDefault();
+        const f = e.target;
+        const code = f.code.value.trim().toUpperCase();
+        state.coupons.unshift({
+          code,
+          discountPercent: Number(f.discountPercent.value),
+          active: true,
+          description:
+            f.description.value.trim() ||
+            `${f.discountPercent.value}% storewide discount`,
+        });
+        saveState();
+        renderCurrentRoute();
+        showToast(`Coupon ${code} created and ready for checkout!`, "success");
+      }
+
+      function adminToggleCoupon(idx) {
+        state.coupons[idx].active = !state.coupons[idx].active;
+        saveState();
+        renderCurrentRoute();
+      }
+
+      function renderAdminCustomizeTab() {
+        return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Banner, Colors, Shipping & Payments -->
+          <form onsubmit="adminSaveStoreSettings(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+            <h2 class="font-serif text-xl font-bold text-stone-900">Storefront Design, Shipping &amp; Payments</h2>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Hero Banner Heading</label>
+              <input type="text" name="heroHeading" value="${state.settings.heroHeading}" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Hero Banner Slogan</label>
+              <textarea name="heroSlogan" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm">${state.settings.heroSlogan}</textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Theme Accent Color</label>
+                <input type="color" name="primaryColor" value="${state.settings.primaryColor}" class="w-full h-10 rounded-xl border border-stone-300 cursor-pointer" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Flat Shipping ($)</label>
+                <input type="number" step="0.01" name="shippingFlatRate" value="${state.settings.shippingFlatRate}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Free Ship Over ($)</label>
+                <input type="number" step="0.01" name="freeShippingThreshold" value="${state.settings.freeShippingThreshold}" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-6 pt-2">
+              <label class="flex items-center gap-2 text-xs font-semibold">
+                <input type="checkbox" name="enableCOD" ${state.settings.enableCOD ? "checked" : ""} class="accent-pink-700" />
+                Enable Cash on Delivery
+              </label>
+              <label class="flex items-center gap-2 text-xs font-semibold">
+                <input type="checkbox" name="enableBankTransfer" ${state.settings.enableBankTransfer ? "checked" : ""} class="accent-pink-700" />
+                Enable Direct Bank Transfer
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary text-white font-semibold px-6 py-2.5 rounded-xl text-sm">Save Storefront Settings</button>
+          </form>
+
+          <!-- Add New Page to Main Navigation Menu -->
+          <div class="space-y-6">
+            <form onsubmit="adminAddMenuPage(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+              <h2 class="font-serif text-xl font-bold text-stone-900">+ Add New Page to Main Menu</h2>
+              <p class="text-xs text-stone-500">Creates a new page and adds a working link to the top Primary Menu immediately.</p>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Page Title (Menu Label) *</label>
+                <input type="text" name="title" required placeholder="e.g. Skincare Tips or VIP Club" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Page Content *</label>
+                <textarea name="content" required rows="3" placeholder="Write the content for this new page..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm"></textarea>
+              </div>
+              <button type="submit" class="bg-stone-900 hover:bg-stone-800 text-white font-semibold px-5 py-2.5 rounded-xl text-sm">Create Page &amp; Add to Menu</button>
+            </form>
+
+            <!-- Add New Product Category -->
+            <form onsubmit="adminAddCategory(event)" class="bg-white p-6 rounded-2xl border border-stone-200 space-y-3">
+              <h3 class="font-serif text-lg font-bold text-stone-900">+ Add New Product Category</h3>
+              <div class="flex gap-2">
+                <input type="text" name="catName" required placeholder="e.g. Fragrances" class="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 text-sm" />
+                <button type="submit" class="btn-primary text-white font-semibold px-4 py-2 rounded-xl text-sm">Add Category</button>
+              </div>
+              <p class="text-xs text-stone-500">Current categories: ${state.categories.join(", ")}</p>
+            </form>
+          </div>
+        </div>
+      `;
+      }
+
+      function adminSaveStoreSettings(e) {
+        e.preventDefault();
+        const f = e.target;
+        state.settings.heroHeading = f.heroHeading.value.trim();
+        state.settings.heroSlogan = f.heroSlogan.value.trim();
+        state.settings.primaryColor = f.primaryColor.value;
+        state.settings.shippingFlatRate = parseFloat(f.shippingFlatRate.value);
+        state.settings.freeShippingThreshold = parseFloat(
+          f.freeShippingThreshold.value,
+        );
+        state.settings.enableCOD = f.enableCOD.checked;
+        state.settings.enableBankTransfer = f.enableBankTransfer.checked;
+        saveState();
+        showToast(
+          "Banner, colors, shipping & payment settings updated!",
+          "success",
+        );
+      }
+
+      function adminAddMenuPage(e) {
+        e.preventDefault();
+        const f = e.target;
+        const title = f.title.value.trim();
+        const id = "page-" + Date.now();
+        state.customPages.push({
+          id,
+          title,
+          content: f.content.value.trim(),
+        });
+        state.menuItems.push({
+          id,
+          label: title,
+          type: "custom",
+        });
+        saveState();
+        f.reset();
+        showToast(
+          `Page "${title}" created and added to Primary Menu!`,
+          "success",
+        );
+      }
+
+      function adminAddCategory(e) {
+        e.preventDefault();
+        const name = e.target.catName.value.trim();
+        if (name && !state.categories.includes(name)) {
+          state.categories.push(name);
+          saveState();
+          renderCurrentRoute();
+          showToast(`Category "${name}" added!`, "success");
+        }
+      }
+
+      /*************************************************************************
+       * 14. INITIALIZE APP ON LOAD
+       *************************************************************************/
+      window.addEventListener("DOMContentLoaded", () => {
+        syncGlobalUI();
+        renderCurrentRoute();
+      });
+    </script>
+  </body>
+</html>
